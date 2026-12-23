@@ -38,14 +38,77 @@ footer{text-align:center;color:#93aa9b;font-size:11px;padding:25px 12px;border-t
 .comment-form input{flex:1;min-width:0;background:#061a13;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);font:inherit}
 @media(max-width:430px){.live-clock{grid-template-columns:1fr 1fr}.live-clock>div:last-child{grid-column:1/-1}}
 @media(min-width:650px){main{padding-top:30px}.hero{padding:30px}.hero h2{font-size:28px}}
+
+.tools-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}.tool-link{padding:14px 10px;text-align:center;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#103326,#0b241b);color:var(--gold2);font-weight:bold;text-decoration:none}.tool-link span{display:block;font-size:23px;margin-bottom:5px}.tool-section{margin:18px 0;padding:17px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#103326,#0b241b);scroll-margin-top:85px}.tool-section h2{color:var(--gold2);font-size:18px;margin:0 0 12px}.tool-muted{color:var(--muted);font-size:12px;line-height:1.8}.tasbeeh-count{font-size:48px;text-align:center;color:var(--gold2);font-weight:bold;margin:14px 0;direction:ltr}.tasbeeh-main{display:block;width:155px;height:155px;border-radius:50%;margin:12px auto;font-size:20px;background:radial-gradient(circle at 35% 25%,#27634a,#0a2118 70%);color:var(--gold2);border:3px solid var(--gold);box-shadow:0 0 0 8px #d8b76a12,0 12px 30px #0005}.tool-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tool-row select,.tool-row input{background:#061a13;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;max-width:100%}.dhikr-list{display:grid;gap:8px}.dhikr-item{padding:12px;border:1px solid var(--line);border-radius:12px;background:#071e16;line-height:1.9}@media(min-width:600px){.tools-nav{grid-template-columns:repeat(6,1fr)}}
+
+
+
+/* قارئ السور داخل الموقع */
+.surah-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.surah-card{display:flex;align-items:center;gap:9px;text-align:right;background:#071e16;color:var(--text);border:1px solid var(--line);padding:12px 10px;border-radius:12px;min-width:0}
+.surah-card:active{transform:scale(.98)}.surah-number{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:9px;color:var(--gold2);font-size:12px}
+.surah-card strong{display:block;color:var(--gold2);font-size:13px}.surah-card small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.surah-reader-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.surah-reader-head h3{margin:0;color:var(--gold2);font-size:19px}
+.quran-verses{margin-top:12px;padding:18px 13px;border:1px solid var(--line);border-radius:15px;background:#071e16;max-height:none}
+.quran-verse{display:inline;white-space:normal;font-family:serif;font-size:25px;line-height:2.35;color:#fffdf4}.verse-number{display:inline-grid;place-items:center;width:29px;height:29px;margin:0 5px;color:var(--gold2);font:12px Tahoma,Arial,sans-serif;border:1px solid #8a7445;border-radius:50%;vertical-align:middle}
+@media(min-width:520px){.surah-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* شاشة مستقلة لقراءة السورة مع سهم رجوع */
+#surahReader:not([hidden]){position:fixed;z-index:1000;inset:0;width:100%;max-width:none;height:100dvh;margin:0;padding:calc(10px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(160deg,#061711,#0b241b 60%,#071b15);border:0;border-radius:0;box-shadow:none}
+.surah-reader-head{position:sticky;top:0;z-index:2;background:#0b241bf5;padding:10px 14px;border-bottom:1px solid var(--line);margin:0 0 10px;min-height:60px}
+#surahTitle{flex:1;text-align:center}
+#surahText{margin:0 auto;width:100%;max-width:1000px;padding:22px clamp(16px,4vw,42px) 50px;border:0;border-radius:0;background:transparent;text-align:justify;text-align-last:center}
+#surahText .quran-verse{font-size:clamp(27px,5vw,36px);line-height:2.25;letter-spacing:0}
+#surahText .verse-number{width:31px;height:31px;margin:0 6px;font-size:12px}
+#surahReader #backToSurahs{font-size:28px;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;padding:0;flex:0 0 46px}
+@media(min-width:700px){#surahText{padding-top:30px}#surahText .quran-verse{line-height:2.5}}
+
+
+/* شريط تنقل سفلي وأقسام منفصلة */
+.tools-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:850px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#061711f5;border:1px solid #28513f;border-bottom:0;border-radius:17px 17px 0 0;box-shadow:0 -8px 28px #0006;backdrop-filter:blur(14px)}
+.tools-nav .tool-link{min-width:0;padding:7px 2px;border-radius:11px;font-size:10px;line-height:1.35;background:transparent;border:1px solid transparent;color:#b9c8be}
+.tools-nav .tool-link span{display:block;font-size:19px;margin:0 0 3px}
+.tools-nav .tool-link.active{background:#173d2d;border-color:#8a7445;color:#f0d99b}
+.tool-section{display:none;margin:0 0 18px;scroll-margin-top:75px}
+.tool-section.active{display:block}
+#quranRead[hidden],#quranListen[hidden],#quranUploadBox[hidden]{display:none!important}
+.quran-tab{min-width:115px}
+main{padding-bottom:105px}
+footer{padding-bottom:100px}
+.live-toast{bottom:88px}
+@media(min-width:650px){.tools-nav{bottom:12px;border:1px solid var(--line);border-radius:16px}.tools-nav .tool-link{font-size:12px}.tools-nav .tool-link span{font-size:21px}}
+
+
+/* مكتبة قراء القرآن ومشغل ثابت */
+.reciter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.reciter-card{display:flex;align-items:center;gap:10px;text-align:right;background:#071e16;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.reciter-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8b76a,#80632e);color:#14251b;font-size:20px}
+.reciter-card strong{display:block;color:var(--gold2);font-size:12px;line-height:1.6}.reciter-card small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.reciter-panel-head{display:flex;align-items:center;gap:10px;margin:18px 0 10px}.reciter-panel-head h3{color:var(--gold2);font-size:16px;margin:0}
+.recitation-choices{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.recitation-choices button.active{background:var(--gold);color:#17251b}
+.audio-surah{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:right;background:#071e16;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0}
+.audio-surah strong{color:var(--gold2);font-size:13px}.audio-surah small{color:var(--muted);font-size:10px}
+.audio-surah.playing{border-color:var(--gold);background:#173b2c}
+.quran-player{position:fixed;z-index:1200;bottom:calc(75px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:760px;margin:auto;background:#0b2a20;border:1px solid var(--gold);border-radius:17px;padding:12px 14px;box-shadow:0 12px 35px #0009;display:none}
+.quran-player.show{display:block}.quran-player-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.quran-player-title{font-size:12px;color:var(--gold2);font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quran-player-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.quran-player audio{width:100%;height:38px;accent-color:var(--gold)}.quran-player button{padding:6px 10px;font-size:11px}
+@media(max-width:430px){.reciter-grid{grid-template-columns:1fr}.quran-player{bottom:calc(68px + env(safe-area-inset-bottom))}}
+
+
+/* تحسين انتقالات مكتبة الاستماع والمشغل السفلي */
+#reciterList[hidden],#recitationPanel[hidden]{display:none!important}
+.reciter-card{width:100%;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.reciter-card:active{transform:scale(.98)}
+.recitation-panel-head{border-bottom:1px solid var(--line);padding-bottom:10px}
+#recitationPanel{animation:reciterEnter .22s ease}
+@keyframes reciterEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.quran-player{bottom:calc(78px + env(safe-area-inset-bottom));padding:13px 14px 12px;background:linear-gradient(135deg,#123b2b,#071d15 85%);border:1px solid #d8b76a;box-shadow:0 12px 38px #000a,0 0 22px #d8b76a18}
+.quran-player-title{font-size:14px}
+.quran-player-sub{font-size:11px}
+.quran-player audio{height:42px;accent-color:#d8b76a;filter:sepia(.15) saturate(.8)}
+.tools-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:430px){.tools-nav .tool-link{font-size:9px;padding:7px 1px}.tools-nav .tool-link span{font-size:18px}.quran-player{bottom:calc(72px + env(safe-area-inset-bottom))}}
+
 </style>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#09251d">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="المُصْحَف">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
 <header><div class="top">
@@ -61,12 +124,25 @@ footer{text-align:center;color:#93aa9b;font-size:11px;padding:25px 12px;border-t
       <div><span class="clock-label">التاريخ الميلادي</span><strong id="gregDate">--</strong></div>
       <div><span class="clock-label">التاريخ الهجري</span><strong id="hijriDate">--</strong></div>
     </div>
-    <div class="hero-actions">
-      <a class="btn" href="https://whatsapp.com/channel/0029VbDOaHmH5JLswm8ko33j" target="_blank" rel="noopener">تابع قناة واتساب</a>
-      <button class="secondary" id="shareSite">مشاركة الموقع</button>
-      <button class="secondary" id="enableNotifications">تفعيل التنبيهات</button>
-    </div>
   </section>
+
+
+  <nav class="tools-nav" aria-label="الأقسام الإسلامية">
+    <button class="tool-link" type="button" data-view="home"><span>⌂</span>الرئيسية</button>
+    <button class="tool-link" type="button" data-view="tasbeeh"><span>📿</span>السبحة</button>
+    <button class="tool-link" type="button" data-view="quran"><span>📖</span>المصحف</button>
+    <button class="tool-link" type="button" data-view="quranListenSection"><span>🎧</span>استماع القرآن</button>
+    <button class="tool-link" type="button" data-view="adhkar"><span>🤲</span>الأذكار</button>
+    <a class="tool-link" href="https://whatsapp.com/channel/0029VbDOaHmH5JLswm8ko33j" target="_blank" rel="noopener"><span>💬</span>قناة واتساب</a>
+  </nav>
+  <section class="tool-section" id="tasbeeh">
+    <h2>📿 السبحة الإلكترونية</h2><p class="tool-muted">اختر الذكر وابدأ التسبيح، وسيُحفظ العدد على جهازك تلقائيًا.</p>
+    <div class="tool-row"><select id="dhikrChoice" aria-label="اختر الذكر"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>أستغفر الله</option><option>لا إله إلا الله</option><option>اللهم صل وسلم على نبينا محمد</option></select><select id="tasbeehGoal" aria-label="الهدف"><option value="33">هدف 33</option><option value="100">هدف 100</option><option value="0">بدون هدف</option></select></div>
+    <div class="tasbeeh-count" id="tasbeehCount">0</div><button class="tasbeeh-main" id="tasbeehTap">سَبِّح</button><div class="tool-row" style="justify-content:center"><button class="secondary" id="tasbeehReset">تصفير العدد</button><button class="secondary" id="tasbeehSound">🔔 الصوت: مغلق</button></div><p class="tool-muted" id="tasbeehStatus" style="text-align:center">ابدأ بذكر الله</p>
+  </section>
+  <section class="tool-section" id="quran"><h2>📖 المصحف الشريف</h2><div id="quranRead"><p class="tool-muted">اختر السورة التي تريد قراءتها من القرآن الكريم.</p><div id="surahList" class="surah-grid"></div><p class="tool-muted" style="font-size:11px;margin-top:12px">النص بالرسم العثماني من واجهة القرآن الكريم التابعة لمؤسسة القرآن الكريم (Quran Foundation)، ويُعرض كما يرد من المصدر دون تعديل. <a href="https://quran.foundation" target="_blank" rel="noopener">المصدر</a></p><div id="surahReader" hidden><div class="surah-reader-head"><button type="button" class="secondary" id="backToSurahs" aria-label="الرجوع لقائمة السور" title="رجوع" style="width:44px;height:44px;padding:0;font-size:25px;flex:0 0 44px">←</button><h3 id="surahTitle"></h3></div><div id="surahText" class="quran-verses" aria-live="polite"><div class="notice">جارٍ تحميل السورة…</div></div><p class="tool-muted" style="font-size:11px;text-align:center;padding:12px">النص العثماني من واجهة مؤسسة القرآن الكريم (Quran Foundation) — <a href="https://api-docs.quran.foundation/" target="_blank" rel="noopener">توثيق مصدر النص</a>.</p></div></div></section>
+  <section class="tool-section" id="quranListenSection"><h2>🎧 مكتبة الاستماع للقرآن</h2><p class="tool-muted">ابحث عن الشيخ، ثم اختر الرواية والسورة لتشغيل التلاوة.</p><div class="field"><input id="reciterSearch" type="search" placeholder="ابحث باسم الشيخ..." aria-label="ابحث باسم الشيخ"></div><div id="reciterStatus" class="tool-muted" role="status">جارٍ تحميل قائمة القراء…</div><div id="reciterList" class="reciter-grid"></div><div id="recitationPanel" hidden><div class="reciter-panel-head"><button type="button" class="secondary" id="backToReciters">← القراء</button><h3 id="selectedReciterName"></h3></div><div id="recitationChoices" class="recitation-choices"></div><div id="audioSurahList" class="surah-grid"></div></div><div id="quranUploadBox" class="post" hidden><label class="tool-muted" for="quranMp3">إضافة تلاوة MP3 (للمدير)</label><input id="quranMp3" type="file" accept="audio/mpeg,audio/mp3,.mp3" style="display:block;width:100%;margin:10px 0;color:var(--text)"><input id="quranAudioTitle" placeholder="اسم السورة والقارئ" maxlength="120" style="width:100%;padding:11px;border-radius:10px;background:#061a13;color:white;border:1px solid var(--line)"><button id="quranUploadBtn" style="margin-top:10px">رفع التلاوة</button><div id="quranUploadStatus" class="status"></div></div></div></section>
+  <section class="tool-section" id="adhkar"><h2>🤲 أذكار مختارة</h2><p class="tool-muted">تذكّر الأذكار وكررها بتدبر وحضور قلب.</p><div class="dhikr-list" id="adhkarList"></div></section>
 
   <section id="loginBox" class="login-box">
     <h2 style="color:var(--gold2);font-size:17px;margin:0 0 8px">دخول المدير</h2>
@@ -105,8 +181,11 @@ footer{text-align:center;color:#93aa9b;font-size:11px;padding:25px 12px;border-t
     <p style="color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:0">تقدر تضيف روابط مباشرة للصور والفيديوهات والمقاطع الصوتية. تنسيق النص يظهر تلقائيًا للزوار. الرفع المباشر من الجهاز يحتاج تفعيل وإعداد Firebase Storage بشكل منفصل.</p>
   </section>
 
-  <div class="section-title"><h2>📜 أحدث المنشورات</h2><span class="count" id="postCount">جارٍ التحميل...</span></div>
-  <section id="feed"><div class="empty">جارٍ تحميل المنشورات...</div></section>
+  <section id="homeFeed">
+    <div class="section-title"><h2>📜 أحدث المنشورات</h2><span class="count" id="postCount">جارٍ التحميل...</span></div>
+    <section id="feed"><div class="empty">جارٍ تحميل المنشورات...</div></section>
+  </section>
+<aside id="quranPlayer" class="quran-player" aria-label="مشغل القرآن"><div class="quran-player-top"><div style="min-width:0"><div class="quran-player-title" id="quranPlayerTitle">لم يتم اختيار تلاوة</div><div class="quran-player-sub" id="quranPlayerSub">اختر الشيخ والسورة للاستماع</div></div><button type="button" class="secondary" id="closeQuranPlayer" aria-label="إخفاء المشغل">✕</button></div><audio id="quranAudioPlayer" controls preload="none"></audio></aside>
 </main>
 <div id="liveToast" class="live-toast" role="status" aria-live="polite"><strong id="toastTitle">منشور جديد</strong><span id="toastText"></span></div>
 <footer>المُصْحَف · اللهم اجعلنا من أهل القرآن وخاصته</footer>
@@ -114,6 +193,7 @@ footer{text-align:center;color:#93aa9b;font-size:11px;padding:25px 12px;border-t
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, getDoc, setDoc, getDocs, getCountFromServer, query, where, orderBy, limit, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 const firebaseConfig = {
   apiKey: "AIzaSyB8yIhxYHryJD57ZUxUvWx4Db2mXhmJrOQ",
   authDomain: "almushaf-63ff5.firebaseapp.com",
@@ -124,7 +204,7 @@ const firebaseConfig = {
   measurementId: "G-VZW6TMK2ZT"
 };
 const ADMIN_UID="8hF72on4iTZ1V0gxd9Tl67aeJQQ2";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
 const $=id=>document.getElementById(id);let isAdmin=false;
 let visitorPromise=null;
 async function ensureVisitor(){
@@ -382,6 +462,8 @@ onAuthStateChanged(auth,async user=>{
   isAdmin=true;
   $("loginBox").style.display="none";
   $("adminPanel").style.display="block";
+  // إذا كان المدير فاتح تبويب الاستماع قبل اكتمال تسجيل الدخول، أظهر أدوات الرفع فورًا.
+  if($("quranListen") && !$("quranListen").hidden) $("quranUploadBox").hidden=false;
  }else{
   // الزائر المجهول مسموح له بالتفاعل؛ لا تسجّل خروجه.
   // سجّل الخروج فقط إذا دخل شخص بحساب عادي ليس حساب المدير.
@@ -410,30 +492,121 @@ $("postForm").onsubmit=async e=>{
  finally{$("saveBtn").disabled=false}
 };
 $("cancelEdit").onclick=reset;
-$("shareSite").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"المُصْحَف",text:"تابع المنشورات الإيمانية على موقع المُصْحَف",url:location.href});else{await navigator.clipboard.writeText(location.href);$("shareSite").textContent="تم نسخ الرابط"}}catch(e){}};
 startLiveUpdates();
-$("enableNotifications").onclick=async()=>{
- if(!("Notification" in window)){
-  $("enableNotifications").textContent="المتصفح لا يدعم التنبيهات";
-  return;
- }
- try{
-  const permission=await Notification.requestPermission();
-  $("enableNotifications").textContent=permission==="granted"?"التنبيهات مفعّلة": "لم يتم السماح بالتنبيهات";
- }catch(e){
-  $("enableNotifications").textContent="تعذر تفعيل التنبيهات";
- }
-};
-if("Notification" in window && Notification.permission==="granted"){
- $("enableNotifications").textContent="التنبيهات مفعّلة";
-}
-</script>
 
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.error('Service worker:', err));
-  });
+
+// عرض قسم واحد فقط حسب اختيار شريط التنقل السفلي.
+const viewButtons=[...document.querySelectorAll('.tools-nav [data-view]')];
+const toolSections=[...document.querySelectorAll('.tool-section')];
+function showView(view){
+  toolSections.forEach(section=>{section.classList.toggle('active',section.id===view && view!=='home')});
+  viewButtons.forEach(button=>{const selected=button.dataset.view===view;button.classList.toggle('active',selected);button.setAttribute('aria-current',selected?'page':'false')});
+  const home=view==='home';
+  document.querySelector('.hero').hidden=!home;
+  document.getElementById('homeFeed').hidden=!home;
+  document.getElementById('loginBox').hidden=!home;
+  document.getElementById('adminPanel').hidden=!home;
+  window.scrollTo({top:0,behavior:'smooth'});
 }
+viewButtons.forEach(button=>button.addEventListener('click',()=>{showView(button.dataset.view);if(button.dataset.view==='quranListenSection'){if(isAdmin)$('quranUploadBox').hidden=false;loadQuranAudio()}}));
+showView('home');
+
+// أدوات المُصْحَف الإضافية: تعمل محليًا ولا تغيّر قاعدة بيانات المنشورات.
+const tasbeehKey="almushaf_tasbeeh_v1";
+let tasbeehState={};try{tasbeehState=JSON.parse(localStorage.getItem(tasbeehKey)||"{}")}catch{tasbeehState={}}
+let tasbeehCount=Number(tasbeehState[$("dhikrChoice").value]||0),soundOn=false;
+function paintTasbeeh(){$("tasbeehCount").textContent=tasbeehCount;const goal=Number($("tasbeehGoal").value);$("tasbeehStatus").textContent=goal&&tasbeehCount>=goal?"أحسنت، وصلت إلى الهدف المحدد 🌿":goal?`باقي ${Math.max(0,goal-tasbeehCount)} للوصول إلى الهدف`:"تقبّل الله ذكرك";}
+$("dhikrChoice").onchange=()=>{tasbeehCount=Number(tasbeehState[$("dhikrChoice").value]||0);paintTasbeeh()};
+$("tasbeehTap").onclick=()=>{tasbeehCount++;tasbeehState[$("dhikrChoice").value]=tasbeehCount;localStorage.setItem(tasbeehKey,JSON.stringify(tasbeehState));paintTasbeeh();if(soundOn){try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=650;g.gain.value=.035;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.045)}catch{}}};
+$("tasbeehReset").onclick=()=>{if(confirm("تصفير عدد هذا الذكر؟")){tasbeehCount=0;tasbeehState[$("dhikrChoice").value]=0;localStorage.setItem(tasbeehKey,JSON.stringify(tasbeehState));paintTasbeeh()}};
+$("tasbeehSound").onclick=()=>{soundOn=!soundOn;$("tasbeehSound").textContent=soundOn?"🔔 الصوت: مفتوح":"🔔 الصوت: مغلق"};$("tasbeehGoal").onchange=paintTasbeeh;paintTasbeeh();
+const adhkar=[
+["أذكار الصباح والمساء","أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له."],["التسبيح","سبحان الله وبحمده، سبحان الله العظيم."],["الاستغفار","أستغفر الله وأتوب إليه."],["الصلاة على النبي ﷺ","اللهم صل وسلم وبارك على نبينا محمد."],["دعاء","ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار."],["ذكر جامع","لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير."]];
+const al=$("adhkarList");adhkar.forEach(([title,body])=>{const box=el("div","dhikr-item"),h=el("strong","",title),p=el("div","",body);p.style.color="var(--gold2)";box.append(h,p);al.append(box)});
+
+// قائمة السور وقارئ داخلي يستخدم حقل النص العثماني من واجهة Quran Foundation الرسمية.
+const surahNames=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+const surahList=$("surahList"),surahReader=$("surahReader"),surahText=$("surahText");
+surahNames.forEach((name,index)=>{const b=el("button","surah-card"),num=el("span","surah-number",String(index+1)),info=el("span"),title=el("strong","",name),sub=el("small","",`السورة رقم ${index+1}`);b.type="button";info.append(title,sub);b.append(num,info);b.onclick=()=>openSurah(index+1,name);surahList.append(b)});
+async function openSurah(number,name){surahList.hidden=true;surahReader.hidden=false;$("surahTitle").textContent=`سورة ${name}`;surahText.replaceChildren(el("div","notice","جارٍ تحميل آيات السورة من المصدر الموثوق…"));window.scrollTo({top:0,behavior:"smooth"});try{const response=await fetch(`https://api.quran.com/api/v4/verses/by_chapter/${number}?fields=text_uthmani&per_page=300`);if(!response.ok)throw Error("network");const data=await response.json();const verses=data.verses||[];if(!verses.length)throw Error("empty");surahText.replaceChildren();verses.forEach((v,index)=>{if(!v.text_uthmani)throw Error("missing_text");const span=el("span","quran-verse",v.text_uthmani);const verseNo=Number(v.verse_number)||Number((v.verse_key||"").split(":")[1])||index+1;const marker=el("span","verse-number",String(verseNo));surahText.append(span,marker,document.createTextNode(" "))})}catch(e){surahText.replaceChildren(el("div","notice","تعذر تحميل النص القرآني من المصدر الموثوق الآن. تحقق من اتصال الإنترنت ثم ارجع لقائمة السور وحاول مرة أخرى."))}}
+$("backToSurahs").onclick=()=>{surahReader.hidden=true;surahList.hidden=false;window.scrollTo({top:0,behavior:"smooth"})};
+
+// مكتبة القراء والتلاوات: بيانات القراء وروابط الصوت من MP3Quran API الرسمي.
+const MP3_API="https://api.mp3quran.net/v4";
+let allReciters=[],activeReciter=null,activeRecitations=[],activeRecitation=null;
+const reciterList=$("reciterList"),reciterStatus=$("reciterStatus"),recitationPanel=$("recitationPanel");
+const audioPlayer=$("quranAudioPlayer"),playerBox=$("quranPlayer");
+function reciterDisplayName(r){return r.name||r.name_ar||r.name_latin||"قارئ القرآن";}
+async function apiJson(url){const res=await fetch(url);if(!res.ok)throw new Error("HTTP "+res.status);return await res.json()}
+function renderReciters(filter=""){
+ const q=filter.trim().toLocaleLowerCase("ar");reciterList.replaceChildren();
+ const list=allReciters.filter(r=>reciterDisplayName(r).toLocaleLowerCase("ar").includes(q)||(r.name_latin||"").toLocaleLowerCase().includes(q));
+ if(!list.length){reciterList.append(el("div","notice","لا توجد نتائج مطابقة. جرّب كتابة الاسم بطريقة أخرى."));return}
+ list.forEach(r=>{const b=el("button","reciter-card"),avatar=el("span","reciter-avatar","۞"),info=el("span"),name=el("strong","",reciterDisplayName(r)),count=el("small","",`${r.recitation_count||""} روايات متاحة`);b.type="button";info.append(name,count);b.append(avatar,info);b.onclick=()=>chooseReciter(r);reciterList.append(b)})
+}
+async function loadQuranAudio(){
+ if(isAdmin)$("quranUploadBox").hidden=false;
+ if(allReciters.length){renderReciters($("reciterSearch").value);return}
+ reciterStatus.textContent="جارٍ تحميل أسماء القراء…";
+ try{
+  const data=await apiJson(`${MP3_API}/reciters?all=true`);
+  allReciters=data.data||data.reciters||[];
+  if(!allReciters.length)throw new Error("empty");
+  const alphaKey=value=>String(value||"").normalize("NFKD").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").trim();
+  const arabicCollator=new Intl.Collator("ar",{sensitivity:"base",numeric:true});
+  allReciters.sort((a,b)=>arabicCollator.compare(alphaKey(reciterDisplayName(a)),alphaKey(reciterDisplayName(b))));
+  reciterStatus.textContent=`القراء مرتّبون أبجديًا — ${allReciters.length} قارئًا. اختر الشيخ للاستماع إلى تلاواته.`;
+  renderReciters($("reciterSearch").value);
+ }catch(e){reciterStatus.textContent="تعذر تحميل قائمة القراء حاليًا. تحقق من الإنترنت ثم أعد فتح القسم."}
+ // التلاوات التي رفعها المدير تظل متاحة أسفل مكتبة القراء.
+ loadUploadedQuranAudio();
+}
+$("reciterSearch").addEventListener("input",()=>renderReciters($("reciterSearch").value));
+async function chooseReciter(r){
+ activeReciter=r;reciterList.hidden=true;reciterStatus.textContent="";
+ recitationPanel.hidden=false;$("selectedReciterName").textContent=reciterDisplayName(r);
+ $("recitationChoices").replaceChildren();$("audioSurahList").replaceChildren(el("div","notice","جارٍ تحميل الروايات والسور…"));
+ try{
+  const data=await apiJson(`${MP3_API}/recitations?reciter=${encodeURIComponent(r.code)}&all=true`);
+  activeRecitations=data.data||[];
+  if(!activeRecitations.length)throw new Error("no recitations");
+  $("recitationChoices").replaceChildren();
+  activeRecitations.forEach((rec,i)=>{const b=el("button","secondary",`${rec.riwayahs?.[0]?.name||rec.riwayahs?.[0]?.code||"رواية"}${rec.style==="murattal"?" · مرتل":rec.style==="mujawwad"?" · مجود":""}`);b.type="button";b.onclick=()=>selectRecitation(rec,b);$("recitationChoices").append(b);if(i===0)selectRecitation(rec,b)});
+ }catch(e){$("audioSurahList").replaceChildren(el("div","notice","لا تتوفر بيانات التلاوات لهذا القارئ حاليًا."))}
+}
+function selectRecitation(rec,button){
+ activeRecitation=rec;document.querySelectorAll("#recitationChoices button").forEach(b=>b.classList.remove("active"));button.classList.add("active");
+ const box=$("audioSurahList");box.replaceChildren();
+ const available=[...(rec.coverage?.surahs||[])].map(Number).filter(n=>n>=1&&n<=114).sort((a,b)=>a-b);
+ if(!available.length){box.append(el("div","notice","قائمة السور غير متاحة لهذه الرواية."));return}
+ available.forEach(n=>{const name=surahNames[n-1]||`السورة ${n}`,b=el("button","audio-surah"),left=el("span"),title=el("strong","",name),sub=el("small","",`السورة رقم ${n}`),play=el("span","", "▶ استماع");left.append(title,document.createElement("br"),sub);b.type="button";b.dataset.surah=n;b.append(left,play);b.onclick=()=>playRecitation(rec,n,name,b);box.append(b)})
+}
+async function playRecitation(rec,n,name,button){
+ const title=reciterDisplayName(activeReciter),audioTitle=`سورة ${name}`;
+ document.querySelectorAll("#audioSurahList .audio-surah").forEach(b=>b.classList.remove("playing"));
+ button.classList.add("playing");$("quranPlayerTitle").textContent=audioTitle;$("quranPlayerSub").textContent=`القارئ: ${title}`;
+ playerBox.classList.add("show");audioPlayer.pause();audioPlayer.removeAttribute("src");audioPlayer.load();
+ try{
+  const data=await apiJson(`${MP3_API}/recitations/${encodeURIComponent(rec.code)}/surahs/${n}`);
+  const url=data.data?.files?.original?.url||data.data?.files?.mp3_64?.url;
+  if(!url)throw new Error("no audio");
+  audioPlayer.src=url;audioPlayer.load();
+  try{await audioPlayer.play()}catch(e){$("quranPlayerSub").textContent=`القارئ: ${title} · اضغط تشغيل من الشريط بالأسفل`}
+ }catch(e){$("quranPlayerSub").textContent="تعذر تحميل التلاوة. اختر سورة أخرى أو حاول لاحقًا."}
+}
+$("backToReciters").onclick=()=>{recitationPanel.hidden=true;reciterList.hidden=false;reciterStatus.textContent=`اختر الشيخ من القائمة (${allReciters.length} قارئًا)، أو ابحث باسمه.`};
+$("closeQuranPlayer").onclick=()=>{audioPlayer.pause();playerBox.classList.remove("show")};
+async function loadUploadedQuranAudio(){
+ const old=$("uploadedQuranAudio");if(old)old.remove();
+ try{
+  const snap=await getDocs(query(collection(db,"quran_audio"),orderBy("createdAt","desc")));
+  if(snap.empty)return;
+  const wrap=el("div","post");wrap.id="uploadedQuranAudio";wrap.append(el("strong","","تلاوات أضافها مدير الموقع"));
+  snap.forEach(d=>{const a=d.data(),row=el("div","dhikr-item"),t=el("strong","",a.title||"تلاوة قرآنية"),player=el("audio");player.controls=true;player.preload="none";player.src=a.url;player.style.width="100%";player.style.marginTop="8px";row.append(t,player);wrap.append(row)});
+  $("quranListen").append(wrap);
+ }catch(e){const wrap=el("div","notice","تعذر تحميل التلاوات التي أضافها المدير.");wrap.id="uploadedQuranAudio";$("quranListen").append(wrap)}
+}
+$("quranUploadBtn").onclick=async()=>{const file=$("quranMp3").files[0],title=$("quranAudioTitle").value.trim();if(!isAdmin){$("quranUploadStatus").textContent="رفع الملفات متاح للمدير فقط.";return}if(!file||!title){$("quranUploadStatus").textContent="اختر ملف MP3 واكتب اسم التلاوة.";return}if(!/\.mp3$/i.test(file.name)||file.size>50*1024*1024){$("quranUploadStatus").textContent="اختر ملف MP3 لا يتجاوز 50 ميجابايت.";return}const btn=$("quranUploadBtn");btn.disabled=true;$("quranUploadStatus").textContent="جارٍ رفع الملف…";try{const safeName=file.name.replace(/[^\w.\-]/g,"_");const path=`quran_audio/${Date.now()}_${safeName}`;const uploaded=await uploadBytes(storageRef(storage,path),file,{contentType:"audio/mpeg"});const url=await getDownloadURL(uploaded.ref);await addDoc(collection(db,"quran_audio"),{title,url,storagePath:path,createdAt:serverTimestamp()});$("quranUploadStatus").textContent="تم رفع التلاوة وإضافتها للمكتبة بنجاح.";$("quranMp3").value="";$("quranAudioTitle").value="";await loadQuranAudio()}catch(e){$("quranUploadStatus").textContent="فشل الرفع. راجع قواعد Firebase Storage وFirestore وصلاحيات المدير. "+(e.code||e.message)}finally{btn.disabled=false}};
+
 </script>
 </body></html>
